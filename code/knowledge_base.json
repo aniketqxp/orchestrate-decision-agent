@@ -1,0 +1,135 @@
+{
+  "version": "2026-12-12.1",
+  "purpose": "Method guidance only. Supplied campaign records establish campaign facts, financial constraints, and approvals.",
+  "rules": [
+    {
+      "id": "benchmark-transfer",
+      "tags": [
+        "benchmark",
+        "geo"
+      ],
+      "applies_when": "A peer, region, channel, audience, or time window is proposed as a performance baseline.",
+      "rule": "Check alignment of qualifying event, outcome window and maturity, audience, and delivery context. Use aligned evidence as descriptive context. If any condition differs or is unknown, identify the mismatch and use the reference only to generate hypotheses.",
+      "source": {
+        "title": "Close Enough? A Large-Scale Exploration of Non-Experimental Approaches to Advertising Measurement",
+        "authors": "Brett R. Gordon, Robert Moakler, and Florian Zettelmeyer",
+        "kind": "peer-reviewed primary research",
+        "published": "2022-11-07",
+        "url": "https://pubsonline.informs.org/doi/abs/10.1287/mksc.2022.1413"
+      }
+    },
+    {
+      "id": "creative-and-delivery",
+      "tags": [
+        "completed_comparison",
+        "creative",
+        "benchmark"
+      ],
+      "applies_when": "Someone attributes an A/B result to creative content or proposes transferring the result to another audience or platform.",
+      "rule": "Report tested ads as delivered. Credit an isolated cue only when variant design and comparable exposure support its isolation. When exposure mixes or multiple elements differ, describe the observed difference between the full configurations and avoid generalizing a cue effect.",
+      "source": {
+        "title": "Characterizing and Minimizing Divergent Delivery in Meta Advertising Experiments",
+        "authors": "Gordon Burtch, Robert Moakler, Brett R. Gordon, Poppy Zhang, and Shawndra Hill",
+        "kind": "primary research preprint",
+        "published": "2025-08-28",
+        "url": "https://arxiv.org/abs/2508.21251v1"
+      }
+    },
+    {
+      "id": "outcome-maturity",
+      "tags": [
+        "pending"
+      ],
+      "applies_when": "A recent cohort, late business outcome, or unresolved reporting period is affecting the comparison.",
+      "rule": "Compare settled cohorts under the same event and follow-up definition. Label recent counts as provisional, retain their observation window, and say which report would change the recommendation. A delayed or missing report cannot establish zero outcomes.",
+      "source": {
+        "title": "TWICE: Two-Clock, Two-Window Learning for Long-Horizon Conversion Prediction in Online Advertising",
+        "authors": "Kaiyuan Li, Kun Wang, Zhongbo Wang, Teng Sha, Ming Yan, Yanhua Cheng, and Xialong Liu",
+        "kind": "primary research preprint",
+        "published": "2026-07-28",
+        "url": "https://arxiv.org/abs/2607.25404v1"
+      }
+    },
+    {
+      "id": "guardrail-precision",
+      "tags": [
+        "small_cohort"
+      ],
+      "applies_when": "A secondary metric is a proportion with a small denominator, rare events, or an observed value close to the client's limit.",
+      "rule": "Show numerator, denominator, observed rate, and the contractual result. If counts support a binomial model and uncertainty is relevant, report a labeled Wilson or exact interval. Flag a fragile pass for monitoring and preserve the client's specified threshold semantics.",
+      "source": {
+        "title": "NIST/SEMATECH e-Handbook of Statistical Methods, Confidence intervals for proportions",
+        "authors": "NIST and SEMATECH",
+        "kind": "authoritative reference",
+        "published": null,
+        "verified": "2026-12-12",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm"
+      }
+    },
+    {
+      "id": "one-variable-design",
+      "tags": [
+        "proposed_test",
+        "creative"
+      ],
+      "applies_when": "The client wants to know which single creative change to ship.",
+      "rule": "Define the control and one change tied to the qualifying outcome. Keep other creative elements, offer, eligible audience, placement, delivery settings, and readout window fixed where possible. Use a planned split and specify what improvement plus secondary-metric result would justify switching.",
+      "source": {
+        "title": "Create a video experiment",
+        "authors": "Google Ads Help",
+        "kind": "authoritative platform guidance",
+        "published": null,
+        "verified": "2026-12-12",
+        "url": "https://support.google.com/google-ads/answer/10436762?hl=en"
+      }
+    },
+    {
+      "id": "assignment-integrity",
+      "tags": [
+        "completed_comparison",
+        "small_cohort"
+      ],
+      "applies_when": "The reported arm assignments can be checked against the intended experimental split.",
+      "rule": "Use arm assignment counts when checking against an intended split. If the counts are materially inconsistent, investigate assignment or logging before drawing a causal conclusion. Keep this check unknown when the design or assignment counts are missing.",
+      "source": {
+        "title": "Diagnosing Sample Ratio Mismatch in Online Controlled Experiments",
+        "authors": "Aleksander Fabijan et al.",
+        "kind": "peer-reviewed primary research",
+        "published": "2019-08",
+        "url": "https://doi.org/10.1145/3292500.3330722"
+      }
+    },
+    {
+      "id": "readout-window",
+      "tags": [
+        "proposed_test",
+        "pending"
+      ],
+      "applies_when": "A proposed test has a result deadline or a stated reporting or follow-up delay.",
+      "rule": "Allow delivery and the full relevant follow-up or review period to finish and confirm when reports arrive. If the review date is too early, state the earliest supported readout or the missing timing input. Keep today’s rollout separate from the proposed test.",
+      "source": {
+        "title": "About conversion delay estimates",
+        "authors": "Google Ads Help",
+        "kind": "authoritative platform guidance",
+        "published": null,
+        "verified": "2026-12-12",
+        "url": "https://support.google.com/google-ads/answer/14545572?hl=en"
+      }
+    },
+    {
+      "id": "engagement-is-diagnostic",
+      "tags": [
+        "creative"
+      ],
+      "applies_when": "A video segment has exceptional retention, views, or interactions and the client cares about a downstream business result.",
+      "rule": "Use the served segment and engagement pattern to identify the concrete edit to test. Require the client's qualifying outcome and secondary metric in the test readout before inferring a spending improvement.",
+      "source": {
+        "title": "Interactive Blind Lead-In Ads and Purchase Conversion: The Roles of Completion and Creative Design Features",
+        "authors": "Seokjoon Yoon, Jaewon Yoo, Minki Kim, Wonjoon Kim, and Min Sok Lee",
+        "kind": "peer-reviewed primary field experiment",
+        "published": "2026-10-22",
+        "url": "https://journals.sagepub.com/doi/abs/10.1177/10949968261503210"
+      }
+    }
+  ]
+}

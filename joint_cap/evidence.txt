@@ -1,0 +1,30 @@
+case                  outcomes (greedy -> joint, best)  feasible  checker  ms (greedy -> joint)
+option_cap               16 -> 16, 16                   T->T      pass->pass  0.005 -> 0.318
+location_cap             12 -> 12, 12                   T->T      pass->pass  0.004 -> 0.291
+tie_on_outcomes          20 -> 20, 20                   T->T      pass->pass  0.005 -> 0.212
+tie_on_name              10 -> 10, 10                   T->T      pass->pass  0.004 -> 0.182
+guardrail                 5 -> 5, 5                     T->T      pass->pass  0.004 -> 0.106
+abstain                   0 -> 0, 0                     T->T      pass->pass  0.003 -> 0.001
+unreported_neighbour     10 -> 10, 10                   T->T      pass->pass  0.004 -> 0.107
+crossed_caps             50 -> 85, 85                   T->T      pass->pass  0.008 -> 1.081
+
+preserved: 3388 enumerated plans (oracle category, checker verdict)
+  infeasible crash  110
+  infeasible fail   2953
+  optimal    pass   28
+  suboptimal fail   292
+  suboptimal pass   5
+
+experiment: 3388 enumerated plans (oracle category, checker verdict)
+  infeasible fail   3063
+  optimal    pass   28
+  suboptimal fail   292
+  suboptimal pass   5
+
+300 seeded 'mixed' problems (seed 445, allocator only)
+  greedy  same plan as oracle 300, fewer outcomes 0, infeasible 0
+  joint   same plan as oracle 300, fewer outcomes 0, infeasible 0
+
+300 seeded 'crossed' problems (seed 445, allocator only)
+  greedy  same plan as oracle 243, fewer outcomes 57, infeasible 0
+  joint   same plan as oracle 300, fewer outcomes 0, infeasible 0

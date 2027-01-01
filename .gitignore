@@ -1,0 +1,9 @@
+
+# This computer only
+.claude/settings.local.json
+__pycache__/
+node_modules/
+.env
+
+# Interview preparation stays with the owner
+/INTERVIEW*.md

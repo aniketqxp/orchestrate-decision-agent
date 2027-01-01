@@ -1,0 +1,17 @@
+Snapshot sha256 f55384a343da
+
+option_cap: oracle (60, 40) = 16 outcomes; planner (60, 40) = 16 [optimal, checker pass]; checker on the best plan: pass
+location_cap: oracle (60, 0) = 12 outcomes; planner (60, 0) = 12 [optimal, checker pass]; checker on the best plan: pass
+tie_on_outcomes: oracle (0, 100) = 20 outcomes; planner (0, 100) = 20 [optimal, checker pass]; checker on the best plan: pass
+tie_on_name: oracle (0, 100) = 10 outcomes; planner (0, 100) = 10 [optimal, checker pass]; checker on the best plan: pass
+guardrail: oracle (0, 50) = 5 outcomes; planner (0, 50) = 5 [optimal, checker pass]; checker on the best plan: pass
+abstain: oracle (0, 0, 0) = 0 outcomes; planner (0, 0, 0) = 0 [optimal, checker pass]; checker on the best plan: pass
+unreported_neighbour: oracle (100, 0) = 10 outcomes; planner (100, 0) = 10 [optimal, checker pass]; checker on the best plan: pass
+crossed_caps: oracle (0, 50, 50) = 85 outcomes; planner (50, 0, 0) = 50 [suboptimal, checker pass, DIFFERS]; checker on the best plan: pass
+
+All 3388 enumerated plans (oracle category, checker verdict):
+  infeasible crash  110
+  infeasible fail   2953
+  optimal    pass   28
+  suboptimal fail   292
+  suboptimal pass   5
