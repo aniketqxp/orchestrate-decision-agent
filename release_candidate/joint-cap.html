@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Crossed caps: greedy versus exact allocation</title>
+<style>
+:root{--ink:#1d2321;--dim:#59625e;--line:#d5d9d3;--ground:#f3f4ef;--card:#fff;--a1:#2459a8;--a2:#a85a0a;--a3:#177058;--stop:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:28px 20px 56px}
+h1{font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:40px 0 8px;border-top:2px solid var(--ink);padding-top:12px}
+h3{margin:0;font-size:1rem}
+p{margin:6px 0;max-width:70ch}
+.dim,small{color:var(--dim);font-size:.875rem}
+.ads{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;margin:14px 0;list-style:none}
+.ads i{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--c)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);padding:16px}
+.score{font-size:3.2rem;font-weight:700;line-height:1.1;margin:4px 0}
+.score small{font-size:1rem;font-weight:400}
+.cap{margin-top:12px}
+.cap div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:.875rem}
+.bar{display:flex;height:26px;margin-top:3px;border:1.5px solid var(--ink);background:repeating-linear-gradient(135deg,#fff 0 6px,#eceee9 6px 12px)}
+.bar span{background:var(--c);color:#fff;font-size:.8rem;font-weight:600;line-height:23px;text-align:center;white-space:nowrap;overflow:hidden;transition:width .35s}
+.cap.blocked .bar{outline:3px solid var(--stop);outline-offset:2px}
+.cap.blocked div:first-child{color:var(--stop);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;align-items:center}
+#count{white-space:nowrap}
+button{font:inherit;padding:7px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+#say{min-height:3em;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:8px 0;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.miss{color:var(--stop);font-weight:700;border-bottom:2px solid}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;list-style:none;padding:0}
+.ladder li{background:var(--card);border:1px solid var(--line);padding:8px;text-align:center}
+.ladder b{display:block;font-size:1.6rem}
+.ladder span{font-size:.75rem;color:var(--dim)}
+.ladder .best{border:3px solid var(--a3)}
+@media(max-width:650px){.pair{grid-template-columns:1fr}.ladder{grid-template-columns:repeat(3,1fr)}th,td{padding:6px}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>$100 to spend. Greedy stops at $50.</h1>
+<p>Three invented ads and three spending caps. Spending on the most efficient ad first fills two caps at once and locks out the other two ads. Solving all caps together gets <b>85 expected outcomes instead of 50</b>.</p>
+<ul class="ads" id="legend"></ul>
+<div class="pair">
+  <section class="plan">
+    <h3>Greedy (preserved planner)</h3>
+    <div class="score"><span id="greedy-score"></span> <small>expected outcomes</small></div>
+    <div id="greedy-caps"></div>
+    <div class="controls">
+      <button id="back">Back</button><button id="next">Next step</button><button id="replay">Replay</button>
+      <span class="dim" id="count"></span>
+    </div>
+    <p id="say" aria-live="polite"></p>
+  </section>
+  <section class="plan">
+    <h3>Exact solver (experiment)</h3>
+    <div class="score"><span id="exact-score"></span> <small>expected outcomes</small></div>
+    <div id="exact-caps"></div>
+    <p><b>Skips Ad 1.</b> Ad 2 takes the shared money in West, which leaves the East cap free for Ad 3.</p>
+    <p class="dim">The solver weighs all caps at once, so this is its result and not a step order.</p>
+  </section>
+</div>
+<p class="dim">Expected outcomes assume each ad keeps its past rate. Striped space is unused room under a cap.</p>
+
+<h2>All eight invented cases</h2>
+<p>Exact reaches the best possible plan in all eight. Greedy misses only the crossed one. "Best possible" comes from a separate brute-force check that tries every plan in $10 steps.</p>
+<div class="scroll"><table><thead><tr><th>Invented case</th><th>Greedy</th><th>Exact</th><th>Best possible</th></tr></thead><tbody><tr><td>Best ad has its own spending limit</td><td><span class="">16</span></td><td>16</td><td>16</td></tr><tr><td>Two ads share one location limit</td><td><span class="">12</span></td><td>12</td><td>12</td></tr><tr><td>Equal efficiency, more past outcomes wins</td><td><span class="">20</span></td><td>20</td><td>20</td></tr><tr><td>Full tie, settled by location name</td><td><span class="">10</span></td><td>10</td><td>10</td></tr><tr><td>Efficient ad breaks the complaint limit</td><td><span class="">5</span></td><td>5</td><td>5</td></tr><tr><td>Nothing qualifies, so spend nothing</td><td><span class="">0</span></td><td>0</td><td>0</td></tr><tr><td>One ad has no report yet</td><td><span class="">10</span></td><td>10</td><td>10</td></tr><tr><td>Shared cap crosses the location caps</td><td><span class="miss">50</span></td><td>85</td><td>85</td></tr></tbody></table></div>
+<p>A second test used 300 random problems built so that the caps cross: greedy matched the brute-force plan in 243, exact in 300. On 300 mixed problems both scored 300 and 300, so that set could not tell them apart. Neither figure says how often crossed caps occur in real work.</p>
+
+<h2>No rule-breaking plan passed in 3,388 enumerated plans</h2>
+<p>The preserved checker crashed on 110 plans that put money on an ad with no report. A gate added in the experiment now returns <code>fail</code> for them. This covers that one crash, not every possible bad input.</p>
+<div class="scroll"><table><thead><tr><th>What the plan really is</th><th>Checker says</th><th>Preserved</th><th>With the gate</th></tr></thead><tbody><tr><td>Best possible</td><td>pass</td><td>28</td><td>28</td></tr><tr><td>Allowed, but not best</td><td>pass</td><td>5</td><td>5</td></tr><tr><td>Allowed, but not best</td><td>fail</td><td>292</td><td>292</td></tr><tr><td>Breaks a rule</td><td>fail</td><td>2,953</td><td>3,063</td></tr><tr><td>Breaks a rule</td><td>crash</td><td>110</td><td>0</td></tr></tbody></table></div>
+
+<h2>A checker pass does not mean best</h2>
+<p>The checker passes <b>5 plans that are allowed but not best</b> in the crossed case, including greedy's. The experiment changes which plan is proposed. It does not make the checker stricter.</p>
+<ul class="ladder"><li><b>50</b><span>$50 / $0 / $0</span></li><li><b>57</b><span>$40 / $10 / $10</span></li><li><b>64</b><span>$30 / $20 / $20</span></li><li><b>71</b><span>$20 / $30 / $30</span></li><li><b>78</b><span>$10 / $40 / $40</span></li><li class="best"><b>85</b><span>$0 / $50 / $50</span></li></ul>
+<p class="dim">Large number: expected outcomes. Below: dollars on Ad 1 / Ad 2 / Ad 3. All six pass the checker; only the outlined one is best.</p>
+
+<h2>What the better plan costs</h2>
+<p>On the crossed case the allocator took 0.008 ms greedy and 1.081 ms exact, about 135 times longer. The slowest exact case took 1.081 ms. That is small here, but these are two or three ads on one machine; larger inputs were not timed, and timings vary between runs.</p>
+
+<h2>Not covered</h2>
+<p>Indivisible bookings (still handled greedily), net-value objectives, capacity limits and overlapping shared caps were not exercised. This is a later learning exercise on invented data. It is not a competition result or score; the entry was never submitted.</p>
+</main>
+<script>
+const DATA = {"ads": [{"name": "Ad 1", "location": "East", "rate": 100}, {"name": "Ad 2", "location": "West", "rate": 90}, {"name": "Ad 3", "location": "East", "rate": 80}], "steps": [{"plan": [0, 0, 0], "at": null, "blocked": null, "say": "Greedy takes ads one at a time, most efficient first."}, {"plan": [50, 0, 0], "at": 0, "blocked": null, "say": "Ad 1 gets $50, which fills the shared cap and the East cap."}, {"plan": [50, 0, 0], "at": 1, "blocked": ["shared"], "say": "Ad 2 gets nothing: the shared cap is already full."}, {"plan": [50, 0, 0], "at": 2, "blocked": ["east"], "say": "Ad 3 gets nothing: the East cap is already full. Greedy stops with $50 unspent."}], "exact": [0, 50, 50]};
+const colour = i => `var(--a${i + 1})`;
+const value = plan => plan.reduce((sum, amount, i) => sum + amount * DATA.ads[i].rate / 100, 0);
+const CAPS = [
+  {key: 'shared', label: 'Shared cap: Ad 1 + Ad 2', max: 50, ads: [0, 1]},
+  {key: 'east', label: 'East cap: Ad 1 + Ad 3', max: 50, ads: [0, 2]},
+  {key: 'west', label: 'West cap: Ad 2', max: 50, ads: [1]},
+  {key: 'budget', label: 'Total budget', max: 100, ads: [0, 1, 2]},
+];
+document.getElementById('legend').innerHTML = DATA.ads.map((a, i) =>
+  `<li style="--c:${colour(i)}"><i></i><b>${a.name}</b>, ${a.location}: ${a.rate} outcomes per $100</li>`).join('');
+
+function draw(id, plan, blocked) {
+  document.getElementById(id + '-score').textContent = value(plan);
+  const box = document.getElementById(id + '-caps');
+  if (!box.children.length) box.innerHTML = CAPS.map(c =>
+    `<div class="cap"><div><span>${c.label}</span><span></span></div><div class="bar">${
+      c.ads.map(i => `<span style="--c:${colour(i)};width:0"></span>`).join('')}</div></div>`).join('');
+  CAPS.forEach((cap, n) => {
+    const row = box.children[n], used = cap.ads.reduce((s, i) => s + plan[i], 0);
+    const stop = (blocked || []).includes(cap.key);
+    row.classList.toggle('blocked', stop);
+    row.firstElementChild.lastElementChild.textContent = `$${used} of $${cap.max}${stop ? ' · full, blocks' : used === cap.max ? ' · full' : ''}`;
+    cap.ads.forEach((i, k) => {
+      const segment = row.lastElementChild.children[k];
+      segment.style.width = plan[i] / cap.max * 100 + '%';
+      segment.textContent = plan[i] ? `${DATA.ads[i].name} $${plan[i]}` : '';
+    });
+  });
+}
+
+let at = DATA.steps.length - 1;
+function show() {
+  const step = DATA.steps[at];
+  draw('greedy', step.plan, step.blocked);
+  document.getElementById('say').textContent = step.say;
+  document.getElementById('count').textContent = `Step ${at} of ${DATA.steps.length - 1}`;
+  document.getElementById('back').disabled = at === 0;
+  document.getElementById('next').disabled = at === DATA.steps.length - 1;
+}
+document.getElementById('back').onclick = () => { at--; show(); };
+document.getElementById('next').onclick = () => { at++; show(); };
+document.getElementById('replay').onclick = () => { at = 0; show(); };
+draw('exact', DATA.exact);
+show();
+</script>
+</body>
+</html>
