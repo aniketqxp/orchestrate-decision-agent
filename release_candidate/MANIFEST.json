@@ -1,0 +1,119 @@
+{
+  "package": "decision-agent-retrospective-release-candidate",
+  "status": "review-ready-not-deployed",
+  "owner_approval_required_for_deploy": true,
+  "canonical_repo": "hackerrank-orchestrate-december26",
+  "source_commit": "16710097c69412d9d6815c9ff7e9f592bcdd6c9d",
+  "source_branch": "pip/decision-agent-de-4a4c67",
+  "related_branches": [
+    {
+      "branch": "current",
+      "commit": "16710097c69412d9d6815c9ff7e9f592bcdd6c9d"
+    },
+    {
+      "branch": "exhibit/decision-retrospective",
+      "commit": "5500358"
+    },
+    {
+      "branch": "fix/decision-checker-robustness",
+      "commit": "3a595d8"
+    }
+  ],
+  "tracking_ids_note": "Requested IDs #260/#466/#475/#883 do not appear in repo git log or markdown files; no mapping fabricated.",
+  "contest_claims": {
+    "submitted": false,
+    "official_score": null,
+    "placement": null,
+    "contest_supplied_assets_included": false,
+    "historical_run_metrics_included": false
+  },
+  "exclusions": [
+    "dataset/",
+    "problem_statement.md",
+    "exhibit/index.html DATA.metrics (500-case contest run ledger, moves, funding_changed, review reasons)",
+    "exhibit/screenshot.png (displays contest run metrics)",
+    "output.csv and evaluation.md",
+    "submission-quality/code.zip (absent from worktree)"
+  ],
+  "hygiene_scan": {
+    "unexpected_hits": 0,
+    "external_urls": 0,
+    "csp_offline": true
+  },
+  "browser_files": [
+    {
+      "path": "index.html",
+      "media_type": "text/html; charset=utf-8",
+      "bytes": 7430,
+      "sha256": "370b31982de806dc246be736af39b73348398ebc7d347c39e2865677aaf4477f",
+      "source": "authored wrapper",
+      "derivation": "new concise review-ready landing page embedding preview.png"
+    },
+    {
+      "path": "joint-cap.html",
+      "media_type": "text/html; charset=utf-8",
+      "bytes": 11256,
+      "sha256": "5ab8e4ca2b3e9c3c9b1a13b58c1a2a7eecddf0bde2e60fdb119de0797f5128e1",
+      "source": "joint_cap/index.html",
+      "derivation": "verbatim copy"
+    },
+    {
+      "path": "scenarios.html",
+      "media_type": "text/html; charset=utf-8",
+      "bytes": 34843,
+      "sha256": "1b3c9bf7d886e4bfa8d14e35a68195c431d371b262b2266df8d3d4a855228ebe",
+      "source": "exhibit/index.html",
+      "derivation": "extracted DATA.scenarios (36 invented cases) and DATA.snapshot only; DATA.metrics stripped"
+    },
+    {
+      "path": "preview.png",
+      "media_type": "image/png",
+      "bytes": 85896,
+      "sha256": "71ad0a9ffb305de680b6c2646c90cedf361d6fff55133704ff9249a55db54a1c",
+      "source": "joint_cap/preview.png",
+      "derivation": "verbatim copy of genuine existing local Chrome capture"
+    }
+  ],
+  "all_files": [
+    {
+      "path": "index.html",
+      "media_type": "text/html; charset=utf-8",
+      "bytes": 7430,
+      "sha256": "370b31982de806dc246be736af39b73348398ebc7d347c39e2865677aaf4477f",
+      "source": "authored wrapper",
+      "derivation": "new concise review-ready landing page embedding preview.png"
+    },
+    {
+      "path": "joint-cap.html",
+      "media_type": "text/html; charset=utf-8",
+      "bytes": 11256,
+      "sha256": "5ab8e4ca2b3e9c3c9b1a13b58c1a2a7eecddf0bde2e60fdb119de0797f5128e1",
+      "source": "joint_cap/index.html",
+      "derivation": "verbatim copy"
+    },
+    {
+      "path": "scenarios.html",
+      "media_type": "text/html; charset=utf-8",
+      "bytes": 34843,
+      "sha256": "1b3c9bf7d886e4bfa8d14e35a68195c431d371b262b2266df8d3d4a855228ebe",
+      "source": "exhibit/index.html",
+      "derivation": "extracted DATA.scenarios (36 invented cases) and DATA.snapshot only; DATA.metrics stripped"
+    },
+    {
+      "path": "preview.png",
+      "media_type": "image/png",
+      "bytes": 85896,
+      "sha256": "71ad0a9ffb305de680b6c2646c90cedf361d6fff55133704ff9249a55db54a1c",
+      "source": "joint_cap/preview.png",
+      "derivation": "verbatim copy of genuine existing local Chrome capture"
+    },
+    {
+      "path": "README.md",
+      "media_type": "text/markdown; charset=utf-8",
+      "bytes": 3033,
+      "sha256": "0ddaeecffc4a0f411cfd28f09945a3cd7fc58e487840e409f851eaf935483a7d",
+      "source": "authored doc",
+      "derivation": "provenance, exclusions, and verification summary"
+    }
+  ]
+}

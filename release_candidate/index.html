@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
+<title>Campaign Budget Decision Agent — Independent Retrospective</title>
+<style>
+:root{--ink:#1d2321;--dim:#59625e;--line:#d5d9d3;--ground:#f3f4ef;--card:#fff;--a1:#2459a8;--a3:#177058;--warn:#8a5a00;--warn-bg:#fdf7e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:1.18rem;margin:34px 0 10px;border-top:2px solid var(--ink);padding-top:12px}
+h3{margin:0 0 6px;font-size:1.02rem}
+p{margin:8px 0;max-width:74ch}
+a{color:var(--a1)}
+.note{background:var(--warn-bg);border-left:4px solid var(--warn);padding:8px 12px;margin:14px 0;font-size:.94rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);padding:16px}
+.card a.cta{display:inline-block;margin-top:8px;padding:7px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+.card a.cta:hover{background:#eceee9}
+.card a.cta:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.shot{margin:14px 0;background:var(--card);border:1px solid var(--line);padding:8px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.shot figcaption{font-size:.875rem;color:var(--dim);margin-top:6px}
+ol.flow{padding-left:20px;max-width:74ch}
+ol.flow li{margin:6px 0}
+.dim{color:var(--dim);font-size:.9rem}
+code{font-size:.86em;background:#eceee9;padding:1px 4px;border-radius:3px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Campaign Budget Decision Agent</h1>
+<p class="dim">Self-contained static review package &middot; synthetic examples &amp; joint-cap allocator/checker comparison</p>
+<p class="note"><strong>Scope and provenance notice:</strong> Independent owner-authored portfolio retrospective. This entry was <strong>never submitted</strong>, so there is <strong>no official score or placement claim</strong>. This package contains only invented synthetic data and owner-authored code/comparison results. No contest-supplied dataset rows, briefs, media, assets, evaluation logs, or historical run metrics are included.</p>
+
+<h2>Workflow narrative</h2>
+<p>Given a remaining campaign budget, a primary metric goal, a secondary complaint-rate guardrail, and a decision date, the agent decides which ad-and-location pairs can be funded from evidence available on or before that date, leaving the rest unspent:</p>
+<ol class="flow">
+<li><strong>Point-in-time filtering:</strong> Keep only outcome and guardrail reports published by the decision date.</li>
+<li><strong>Eligibility &amp; guardrail gating:</strong> Reject pairs with ineligible locations, unverified required creative cues, missing outcome reports, or breached secondary limits.</li>
+<li><strong>Allocation:</strong> The original planner ranked surviving pairs by efficiency and filled caps greedily. The follow-on experiment replaces that greedy loop with an exact simplex solver (standard-library <code>Fraction</code>) that solves all spending caps jointly.</li>
+<li><strong>Verification &amp; negative control:</strong> A separate checker recomputes limits and returns <code>pass</code>, <code>review</code>, or <code>fail</code>. Adding an explicit no-report gate converts 110 prior checker crashes on rule-breaking plans into plain <code>fail</code> verdicts.</li>
+</ol>
+
+<h2>Interactive offline demos</h2>
+<div class="grid">
+  <section class="card">
+    <h3>1. Joint-cap allocator &amp; checker comparison</h3>
+    <p>Walk step-by-step through the invented <code>crossed_caps</code> case where greedy allocation stops at $50 (50 expected outcomes) while the exact solver spends $100 (85 expected outcomes). Also covers 8 invented fixtures, 300 seeded <code>crossed</code> and 300 seeded <code>mixed</code> problems, and 3,388 enumerated plans.</p>
+    <a class="cta" href="joint-cap.html">Open joint-cap demo &rarr;</a>
+  </section>
+  <section class="card">
+    <h3>2. Synthetic scenario explorer (36 cases)</h3>
+    <p>Adjust budget ($80 / $150 / $300), complaint limit (3% / 5% / 8%), decision date (5 March / 12 March), and creative rule (none / unverified cue) across 36 precomputed invented scenarios. Includes a live negative-control check when an eligible scored option is rejected.</p>
+    <a class="cta" href="scenarios.html">Open scenario explorer &rarr;</a>
+  </section>
+</div>
+
+<h2>Screenshot preview</h2>
+<figure class="shot">
+  <img src="preview.png" alt="Screenshot of the joint-cap allocator comparison showing Greedy stopping at 50 expected outcomes and the Exact solver reaching 85 expected outcomes on invented data.">
+  <figcaption>Genuine existing capture (<code>joint_cap/preview.png</code>) of the interactive joint-cap comparison on invented data. No contest data or metrics appear in this image.</figcaption>
+</figure>
+
+<h2>What this package includes and excludes</h2>
+<table>
+  <thead><tr><th>Category</th><th>Status</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>Original synthetic scenarios</td><td>Included</td><td>36 invented combinations in <code>scenarios.html</code> (stripped of all saved full-run tables).</td></tr>
+    <tr><td>Joint-cap allocator &amp; checker comparison</td><td>Included</td><td>Verbatim <code>joint_cap/index.html</code> as <code>joint-cap.html</code> plus verbatim <code>joint_cap/preview.png</code>.</td></tr>
+    <tr><td>Contest dataset, briefs, media, assets</td><td>Excluded</td><td>Nothing from <code>dataset/</code> or <code>problem_statement.md</code> is copied here.</td></tr>
+    <tr><td>Historical 500-case run metrics &amp; logs</td><td>Excluded</td><td><code>exhibit/index.html</code> metrics block, <code>exhibit/screenshot.png</code>, <code>output.csv</code>, and <code>evaluation.md</code> are excluded.</td></tr>
+    <tr><td>Official score / placement</td><td>None</td><td>The entry was never submitted. No score or placement is claimed.</td></tr>
+  </tbody>
+</table>
+
+<h2>Known limits</h2>
+<ul>
+  <li>All demos use invented data and omit model-based creative/copy steps.</li>
+  <li>The checker still passes 5 suboptimal feasible plans in <code>crossed_caps</code>; the exact solver changes the proposed plan rather than tightening optimality checking.</li>
+  <li>Indivisible bookings (handled greedily), net-value objectives, capacity limits, and overlapping shared caps are not exercised in the joint-cap comparison.</li>
+  <li>A separate isolated hardened checker prototype in the repository covers malformed envelopes and missing-outcome rejections via standard-library unit tests.</li>
+</ul>
+<p class="dim">Machine-readable provenance and SHA-256 hashes: <code>MANIFEST.json</code>. Package is review-ready only; no production deployment without owner approval.</p>
+</main>
+</body>
+</html>
